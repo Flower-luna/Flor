@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #10051f;
+  --card: #1d1035;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+  --text: #f8f5ff;
+  --muted: #c4b5d8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(16,5,31,.85);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(168,85,247,.2);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(90deg,var(--purple),var(--pink));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+section {
+  padding: 110px 9%;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 80% 40%,#571c8a55,transparent 35%),
+    radial-gradient(circle at 10% 80%,#9d174d33,transparent 30%);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h4 {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#a855f7,#ec4899,#22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  background: linear-gradient(90deg,#9333ea,#ec4899);
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+  box-shadow: 0 0 20px #a855f755;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px #ec489988;
+}
+
+.hero-image {
+  width: 320px;
+  height: 320px;
+  min-width: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#9333ea,#ec4899,#22d3ee);
+  padding: 7px;
+  box-shadow: 0 0 50px #a855f766;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 45px;
+}
+
+.section-title span {
+  color: var(--pink);
+}
+
+.about {
+  background: #160a29;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.card {
+  padding: 30px;
+  background: linear-gradient(145deg,#25133e,#180b2c);
+  border: 1px solid #9333ea55;
+  border-radius: 20px;
+  transition: .35s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--pink);
+  box-shadow: 0 10px 35px #9333ea33;
+}
+
+.card h3 {
+  color: #d8b4fe;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.skills {
+  background: #160a29;
+}
+
+.skill {
+  margin-bottom: 22px;
+}
+
+.skill-name {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 10px;
+  background: #35204e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#9333ea,#ec4899,#22d3ee);
+}
+
+.contact {
+  text-align: center;
+  background: #160a29;
+}
+
+.contact p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #0b0315;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.socials {
+  margin-top: 25px;
+}
+
+.socials a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  border: 1px solid var(--purple);
+  padding: 10px 18px;
+  border-radius: 25px;
+  margin: 5px;
+  transition: .3s;
+}
+
+.socials a:hover {
+  background: var(--purple);
+}
+
+@media(max-width:850px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    padding-top: 130px;
+  }
+
+  .hero-image {
+    width: 230px;
+    height: 230px;
+  }
+
+  section {
+    padding: 90px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Flordeluna B. Bataluna</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h4>WELCOME TO MY PORTFOLIO</h4>
+    <h1>Hi, I'm <span class="gradient">Flordeluna B. Bataluna</span></h1>
+    <h2>BSMX Student</h2>
+    <p>
+      An aspiring Mechatronics student with a curious mind and a passion for learning, 
+      strives to build skills
+      , solve real-world problems, and innovate for a smarter tomorrow.
+    </p>
+    <a href="#about" class="btn">Explore My Portfolio →</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="profile.jpg" alt="Flordeluna Profile Picture">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-content">
+    <p>
+      My name is Flordeluna Bataluna, and I am a Mechatronics student at Cebu Technological University (CTU). 
+      I am someone who is still learning and discovering new things about life. 
+      Being a college student is not always easy because there are many challenges,
+       but I see these challenges as opportunities to learn and become a better person.
+
+     As a Mechatronics student, I am learning about machines, electronics, and technology.
+     Sometimes the lessons are difficult, but I know that every lesson
+      and experience will help me improve my knowledge and skills.
+      I want to become more confident and responsible as I continue my studies.
+
+     I believe that success takes time, patience, and hard work. I know I still have a lot to learn,
+      but I am willing to face every challenge that comes my way.
+      My goal is to finish my studies, 
+     have a successful career, and make my family proud. I will continue doing my best and believe in myself as I work toward my dreams.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="section-title">My <span>Education</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>Mechatronics Engineering</h3>
+      <p>Cebu Technological University – Danao Campus</p>
+      <p>College Education</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Continuous Learning</h3>
+      <p>Developing knowledge in engineering, automation, electronics, and technology.</p>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <h2 class="section-title">My <span>Skills</span></h2>
+  <div style="max-width:750px;margin:auto">
+    <div class="skill">
+      <div class="skill-name"><span>Arts and Creativity</span></div>
+      <div class="bar"><div class="progress" style="width:95%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name"><span>Gaming Skills</span></div>
+      <div class="bar"><div class="progress" style="width:93%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name"><span>Critical Thinking</span></div>
+      <div class="bar"><div class="progress" style="width:75%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name"><span>Teaching and Communication</span></div>
+      <div class="bar"><div class="progress" style="width:55%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies">
+  <h2 class="section-title">My <span>Hobbies</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>Music</h3>
+      <p><Label>listening to music</Label>.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>Gaming</h3>
+      <p>Playing video games and exploring different genres and platforms.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Watching Movies/TV Shows</h3>
+      <p>Enjoying a variety of films and television content.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">My <span>Experience</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>E-sports Player</h3>
+      <p>Competing in various e-sports tournaments and leagues.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Poster Making Participant</h3>
+      <p>Participating in poster making competitions and events.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <p>Have a project or opportunity? Let's connect!</p>
+  <a href="mailto:batalunaflordeluna1@gmail.com" class="btn">Contact Me ✉</a>
+
+  <div class="socials">
+    <a href="https://instagram.com/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+    <a href="https://gmail.com/" target="_blank">batalunaflordeluna1@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Flordeluna Bataluna |  💜</p>
+</footer>
+
+</body>
+</html>
